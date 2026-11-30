@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroLógica — Construção de Algoritmos (CAJEDUS)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="cabecalho">
+    <div>
+      <h1>AstroLógica</h1>
+      <p id="subtitulo-fase" class="subtitulo">Missão 1 de 4 — Sequência Reta até o Cristal</p>
+    </div>
+    <div class="selo-cajedus" aria-label="Interface visual acessível sem dependência de áudio">
+      <span>👁️ Modo Visual Ativo • Sem Áudio</span>
+    </div>
+  </header>
+
+  <main class="container-jogo">
+    <!-- Painel do Mapa (Matriz 5x5) -->
+    <section class="painel-mapa" aria-labelledby="titulo-mapa">
+      <div class="topo-painel">
+        <h2 id="titulo-mapa">Painel do Planeta (Matriz 5×5)</h2>
+        <div class="legenda" aria-label="Legenda dos elementos">
+          <span class="badge badge-robo">🤖 Astro</span>
+          <span class="badge badge-cristal">💎 Cristal</span>
+          <span class="badge badge-obstaculo">☄️ Asteroide</span>
+          <span class="badge badge-energia">⚡ Bateria</span>
+        </div>
+      </div>
+
+      <div id="grid-mapa" class="grid-mapa" role="grid" aria-label="Grade do planeta 5 por 5"></div>
+
+      <!-- Painel Pedagógico: Matriz, Vetor, Ponteiro e Operadores -->
+      <div class="painel-estruturas" aria-label="Inspeção visual das estruturas de dados do algoritmo">
+        <div class="card-estrutura">
+          <span class="label-estrutura">📍 Ponteiro de Estado (Astro)</span>
+          <strong id="estado-ponteiro">matriz[2][0] • Dir: Leste (→)</strong>
+        </div>
+        <div class="card-estrutura">
+          <span class="label-estrutura">📦 Vetor da Fila (Tamanho)</span>
+          <strong id="estado-vetor">0 comando(s) • Ponteiro IP: -</strong>
+        </div>
+        <div class="card-estrutura">
+          <span class="label-estrutura">⚡ Operador de Energia</span>
+          <strong id="estado-energia">Cristais: 0/1 • Passos: 0</strong>
+        </div>
+      </div>
+
+      <div id="feedback-visual" class="feedback-visual neutro" role="status" aria-live="polite">
+        <span id="icone-feedback" class="icone-feedback">🛰️</span>
+        <p id="texto-feedback">Monte a sequência de comandos e clique em EXECUTAR.</p>
+      </div>
+    </section>
+
+    <!-- Painel de Comandos e Fila de Execução -->
+    <section class="painel-controle" aria-labelledby="titulo-comandos">
+      <h2 id="titulo-comandos">Paleta de Comandos</h2>
+      <div class="paleta-botoes">
+        <button type="button" class="cmd-btn" data-cmd="AVANCAR">
+          <span class="cmd-icone">⬆️</span>
+          <span class="cmd-texto">Avançar</span>
+          <span class="libras-tag">Sequência: +1 casa</span>
+        </button>
+
+        <button type="button" class="cmd-btn" data-cmd="GIRAR_DIREITA">
+          <span class="cmd-icone">↪️</span>
+          <span class="cmd-texto">Girar Dir. 90°</span>
+          <span class="libras-tag">Operador: +90°</span>
+        </button>
+
+        <button type="button" class="cmd-btn" data-cmd="GIRAR_ESQUERDA">
+          <span class="cmd-icone">↩️</span>
+          <span class="cmd-texto">Girar Esq. 90°</span>
+          <span class="libras-tag">Operador: -90°</span>
+        </button>
+
+        <button type="button" class="cmd-btn cmd-especial" data-cmd="REPETIR_2X">
+          <span class="cmd-icone">🔁</span>
+          <span class="cmd-texto">Repetir 2× Avançar</span>
+          <span class="libras-tag">Laço: for (i=0; i&lt;2)</span>
+        </button>
+
+        <button type="button" class="cmd-btn cmd-especial" data-cmd="SE_LIVRE_AVANCAR">
+          <span class="cmd-icone">🔀</span>
+          <span class="cmd-texto">Se Livre: Avançar</span>
+          <span class="libras-tag">Condicional: if (livre)</span>
+        </button>
+
+        <button type="button" class="cmd-btn cmd-especial" data-cmd="FUNCAO_SALTO">
+          <span class="cmd-icone">🧩</span>
+          <span class="cmd-texto">Função: Impulso()</span>
+          <span class="libras-tag">Função: 2× + Coleta</span>
+        </button>
+      </div>
+
+      <div class="cabecalho-fila">
+        <h3>Fila do Algoritmo (Vetor)</h3>
+        <div class="acoes-fila">
+          <button type="button" id="btn-desfazer" class="btn-secundario">Desfazer</button>
+          <button type="button" id="btn-limpar" class="btn-secundario">Limpar</button>
+        </div>
+      </div>
+
+      <ol id="fila-comandos" class="fila-comandos" aria-label="Sequência de comandos selecionados"></ol>
+
+      <div class="acoes-execucao">
+        <button type="button" id="btn-executar" class="btn-executar">
+          ▶ EXECUTAR
+          <small>Rodar algoritmo</small>
+        </button>
+        <button type="button" id="btn-resetar-fase" class="btn-secundario">Reiniciar Posição</button>
+        <button type="button" id="btn-proxima-fase" class="btn-proximo hidden">Próxima Missão ➔</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
